@@ -6,7 +6,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/expenses")
@@ -48,5 +51,17 @@ public class ExpenseController {
     public ResponseEntity<List<Expense>> getByCategory(@RequestParam String category) {
         return ResponseEntity.ok(expenseService.getByCategory(category));
     }
+
+    @GetMapping("/report")
+    public ResponseEntity<Map<String, Object>> generateReport() {
+        List<Expense> expenses = expenseService.getAllExpenses();
+        Map<String, Object> report = new HashMap<>();
+        report.put("title", "Expense Report");
+        report.put("generatedAt", LocalDateTime.now());
+        report.put("totalExpenses", expenses.size());
+        report.put("data", expenses);
+        return ResponseEntity.ok(report);
+    }
+
 
 }
