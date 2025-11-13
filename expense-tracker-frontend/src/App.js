@@ -3,6 +3,7 @@ import { addExpense, deleteExpense, getExpenses } from "./api";
 import "./App.css";
 import AddExpenseForm from "./components/AddExpenseForm";
 import ExpenseTable from "./components/ExpenseTable";
+import ReportView from "./components/ReportView";
 
 function App() {
   const [expenses, setExpenses] = useState([]);
@@ -26,6 +27,7 @@ function App() {
       <h1>Expense Tracker</h1>
       <AddExpenseForm onAdd={handleAdd} />
       <ExpenseTable expenses={expenses} onDelete={handleDelete} />
+      <ReportView />
     </div>
   );
 }
