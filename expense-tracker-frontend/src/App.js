@@ -1,23 +1,18 @@
 import { useEffect, useState } from "react";
-import {
-  addExpense,
-  deleteExpense,
-  getByCategory,
-  getExpenses,
-  searchExpenses,
-} from "./api";
-import "./App.css";
+import { addExpense, deleteExpense, getExpenses } from "./api/api";
 import AddExpenseForm from "./components/AddExpenseForm";
 import ExpenseTable from "./components/ExpenseTable";
-import FilterBar from "./components/FilterBar";
-import ReportView from "./components/ReportView";
+import LoginForm from "./components/LoginForm";
 
 function App() {
   const [expenses, setExpenses] = useState([]);
+  const [token, setToken] = useState(localStorage.getItem("token"));
 
   useEffect(() => {
-    getExpenses().then(setExpenses);
-  }, []);
+    if (token) {
+      getExpenses().then(setExpenses);
+    }
+  }, [token]);
 
   const handleAdd = async (expense) => {
     const newExpense = await addExpense(expense);
@@ -29,24 +24,23 @@ function App() {
     setExpenses(expenses.filter((e) => e.id !== id));
   };
 
-  const handleSearch = async (keyword) => {
-    const results = await searchExpenses(keyword);
-    setExpenses(results);
-  };
-
-  const handleFilter = async (category) => {
-    const results = await getByCategory(category);
-    setExpenses(results);
-  };
+  if (!token) {
+    return <LoginForm onLogin={setToken} />;
+  }
 
   return (
     <div style={{ padding: "20px" }}>
       <h1>Expense Tracker</h1>
-      <FilterBar onSearch={handleSearch} onFilter={handleFilter} />
-      <button onClick={() => getExpenses().then(setExpenses)}>Show All</button>
       <AddExpenseForm onAdd={handleAdd} />
       <ExpenseTable expenses={expenses} onDelete={handleDelete} />
-      <ReportView />
+      <button
+        onClick={() => {
+          localStorage.removeItem("token");
+          setToken(null);
+        }}
+      >
+        Logout
+      </button>
     </div>
   );
 }
