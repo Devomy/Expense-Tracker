@@ -22,19 +22,33 @@ const authHeader = () => {
 };
 
 export const getExpenses = async () => {
-  const response = await axios.get(`${API_URL}/expenses`, {
-    headers: authHeader(),
-  });
-  return response.data;
+  const res = await axios.get(`${API_URL}/expenses`, { headers: authHeader() });
+  return res.data;
 };
 
 export const addExpense = async (expense) => {
-  const response = await axios.post(`${API_URL}/expenses`, expense, {
+  const res = await axios.post(`${API_URL}/expenses`, expense, {
     headers: authHeader(),
   });
-  return response.data;
+  return res.data;
 };
 
 export const deleteExpense = async (id) => {
   await axios.delete(`${API_URL}/expenses/${id}`, { headers: authHeader() });
+};
+
+export const searchExpenses = async (keyword) => {
+  const res = await axios.get(`${API_URL}/expenses/search`, {
+    params: { keyword },
+    headers: authHeader(),
+  });
+  return res.data;
+};
+
+export const getByCategory = async (category) => {
+  const res = await axios.get(`${API_URL}/expenses/category`, {
+    params: { category },
+    headers: authHeader(),
+  });
+  return res.data;
 };

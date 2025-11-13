@@ -9,7 +9,13 @@ function ReportView() {
   const handleGenerateReport = async () => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:8080/api/expenses/report");
+      const token = localStorage.getItem("token");
+      const res = await fetch("http://localhost:8080/api/expenses/report", {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
       const data = await res.json();
       setReport(data);
     } catch (error) {
