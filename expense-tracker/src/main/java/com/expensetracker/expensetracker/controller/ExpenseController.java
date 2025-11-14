@@ -63,6 +63,4 @@ public class ExpenseController {
         report.put("data", expenses);
         return ResponseEntity.ok(report);
     }
-
-
 }

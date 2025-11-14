@@ -1,33 +1,35 @@
 import { useState } from "react";
 import { login, register } from "../api/api";
+import "./LoginForm.css";
 
 function LoginForm({ onLogin }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [isRegister, setIsRegister] = useState(false);
-  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+
     try {
       if (isRegister) {
         await register(username, password);
-        setMessage("Registration successful. You can log in now.");
+        alert("Registration successful! Please log in.");
         setIsRegister(false);
       } else {
         const token = await login(username, password);
-        setMessage("Login successful.");
         onLogin(token);
       }
-    } catch (err) {
-      setMessage("Error: " + (err.response?.data || "Something went wrong"));
+    } catch {
+      setError("Invalid credentials or server error");
     }
   };
 
   return (
-    <div style={{ marginBottom: "20px" }}>
-      <h2>{isRegister ? "Register" : "Login"}</h2>
-      <form onSubmit={handleSubmit}>
+    <div className="login-container">
+      <form className="login-box" onSubmit={handleSubmit}>
+        <h2>{isRegister ? "Register" : "Login"}</h2>
         <input
           type="text"
           placeholder="Username"
@@ -42,12 +44,19 @@ function LoginForm({ onLogin }) {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        <button type="submit">{isRegister ? "Register" : "Login"}</button>
+        {error && <p className="error-text">{error}</p>}
+
+        <button type="submit" className="primary-btn">
+          {isRegister ? "Register" : "Login"}
+        </button>
+
+        <p className="toggle-text">
+          {isRegister ? "Already have an account?" : "Need an account?"}
+          <span onClick={() => setIsRegister(!isRegister)}>
+            {isRegister ? " Login" : " Register"}
+          </span>
+        </p>
       </form>
-      <p>{message}</p>
-      <button onClick={() => setIsRegister(!isRegister)}>
-        {isRegister ? "Go to Login" : "Create Account"}
-      </button>
     </div>
   );
 }
