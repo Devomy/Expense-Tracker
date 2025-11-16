@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -36,6 +36,7 @@ public class AuthController {
         userRepository.save(user);
         return "User registered successfully";
     }
+
 
     @PostMapping("/login")
     public Map<String, String> login(@RequestBody User user) {
