@@ -5,12 +5,14 @@ import { useState } from "react";
 function ReportView() {
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(false);
+  const API_URL =
+    "http://expense-tracker-backend-env.eba-csjmi2aj.us-east-2.elasticbeanstalk.com/api";
 
   const handleGenerateReport = async () => {
     setLoading(true);
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:8080/api/expenses/report", {
+      const res = await fetch(`${API_URL}/expenses/report`, {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
