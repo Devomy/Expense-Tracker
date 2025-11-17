@@ -5,6 +5,7 @@ import {
   getByCategory,
   getExpenses,
   searchExpenses,
+  updateExpense,
 } from "./api/api";
 import "./App.css";
 import AddExpenseForm from "./components/AddExpenseForm";
@@ -26,6 +27,11 @@ function App() {
   const handleAdd = async (expense) => {
     const newExpense = await addExpense(expense);
     setExpenses([...expenses, newExpense]);
+  };
+
+  const handleUpdate = async (id, updatedExpense) => {
+    const savedExpense = await updateExpense(id, updatedExpense);
+    setExpenses(expenses.map((e) => (e.id === id ? savedExpense : e)));
   };
 
   const handleDelete = async (id) => {
@@ -53,7 +59,11 @@ function App() {
 
       <AddExpenseForm onAdd={handleAdd} />
       <FilterBar onSearch={handleSearch} onFilter={handleFilter} />
-      <ExpenseTable expenses={expenses} onDelete={handleDelete} />
+      <ExpenseTable
+        expenses={expenses}
+        onDelete={handleDelete}
+        onUpdate={handleUpdate}
+      />
       <ReportView />
 
       <button

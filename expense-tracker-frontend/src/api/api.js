@@ -34,6 +34,13 @@ export const addExpense = async (expense) => {
   return res.data;
 };
 
+export const updateExpense = async (id, expense) => {
+  const response = await axios.put(`${API_URL}/expenses/${id}`, expense, {
+    headers: authHeader(),
+  });
+  return response.data;
+};
+
 export const deleteExpense = async (id) => {
   await axios.delete(`${API_URL}/expenses/${id}`, { headers: authHeader() });
 };
