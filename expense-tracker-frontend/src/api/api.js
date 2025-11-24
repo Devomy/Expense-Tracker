@@ -1,7 +1,6 @@
 import axios from "axios";
 
-const API_URL =
-  "http://expense-tracker-backend-env.eba-csjmi2aj.us-east-2.elasticbeanstalk.com/api";
+const API_URL = process.env.REACT_APP_EXPENSE_TRACKER_API;
 
 export const login = async (username, password) => {
   const response = await axios.post(`${API_URL}/auth/login`, {
